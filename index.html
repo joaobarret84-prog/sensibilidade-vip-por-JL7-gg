@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sensi AI PRO MAX FINAL</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#0b0b0b;
+color:white;
+}
+
+header{
+background:#ff6a00;
+padding:16px;
+text-align:center;
+font-size:22px;
+font-weight:bold;
+}
+
+.container{padding:15px;}
+
+.card{
+background:#1a1a1a;
+padding:15px;
+border-radius:12px;
+margin-bottom:15px;
+}
+
+select, button{
+width:100%;
+padding:12px;
+margin-top:10px;
+border-radius:10px;
+border:none;
+font-size:16px;
+}
+
+button{
+background:#ff6a00;
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+
+.result{
+margin-top:10px;
+line-height:1.6;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>🔥 SENSI AI PRO MAX FINAL</header>
+
+<div class="container">
+
+<!-- SELEÇÃO -->
+<div class="card">
+
+<h3>📱 Seu celular</h3>
+
+<select id="marca" onchange="atualizarModelos()">
+<option value="">Marca</option>
+<option value="Samsung">Samsung</option>
+<option value="Xiaomi">Xiaomi</option>
+<option value="Motorola">Motorola</option>
+<option value="iPhone">iPhone</option>
+</select>
+
+<select id="modelo">
+<option value="">Modelo</option>
+</select>
+
+<select id="modo">
+<option value="equilibrado">Equilibrado</option>
+<option value="capa">Capa</option>
+<option value="precisao">Precisão</option>
+</select>
+
+<select id="fps">
+<option value="60">60 FPS</option>
+<option value="90">90 FPS</option>
+<option value="120">120 FPS</option>
+</select>
+
+<button onclick="gerarIA()">GERAR IA FINAL</button>
+
+</div>
+
+<!-- RESULTADO -->
+<div class="card">
+
+<h3>🧠 Melhor Sensibilidade</h3>
+
+<div id="res">Aguardando...</div>
+
+</div>
+
+<!-- IA EVOLUTIVA -->
+<div class="card">
+
+<h3>📈 IA que Aprende</h3>
+
+<button onclick="treinar()">TREINAR IA</button>
+<button onclick="gerarMelhor()">GERAR EVOLUÍDA</button>
+
+<div id="learn"></div>
+
+</div>
+
+</div>
+
+<script>
+
+let historico = JSON.parse(localStorage.getItem("hist")) || [];
+
+/* =========================
+   MODELOS
+========================= */
+
+function atualizarModelos(){
+
+let marca=document.getElementById("marca").value;
+let modelo=document.getElementById("modelo");
+
+modelo.innerHTML="<option value=''>Modelo</option>";
+
+let lista=[];
+
+/* ANDROID */
+if(marca==="Samsung"){
+lista=["A10","A15","A20","A30","A50","A54","S20","S21","S22","S23","S24"];
+}
+
+if(marca==="Xiaomi"){
+lista=["Redmi 9","10","12","Note 10","Note 11","Note 12","Poco X5","X6"];
+}
+
+if(marca==="Motorola"){
+lista=["G10","G20","G31","G32","Edge 30","Edge 40"];
+}
+
+/* 🍎 IPHONE */
+if(marca==="iPhone"){
+lista=["iPhone 8","X","XR","11","12","13","14","15"];
+}
+
+lista.forEach(m=>{
+let o=document.createElement("option");
+o.value=m;
+o.innerHTML=m;
+modelo.appendChild(o);
+});
+
+}
+
+/* =========================
+   IA PRINCIPAL
+========================= */
+
+function criar(){
+
+let marca=document.getElementById("marca").value;
+
+/* 🍎 IPHONE SISTEMA PRÓPRIO */
+if(marca==="iPhone"){
+return {
+geral:87+Math.random()*6,
+red:90+Math.random()*5,
+m2:82+Math.random()*5,
+m4:75+Math.random()*4,
+awm:58+Math.random()*4,
+livre:80+Math.random()*4,
+dpi:510+Math.random()*30,
+
+touch:"ultra rápida",
+stability:"alta",
+recoil:"suave",
+fps:"estável",
+input:"baixo"
+};
+}
+
+/* 🤖 ANDROID */
+return {
+geral:88+Math.random()*12,
+red:85+Math.random()*14,
+m2:75+Math.random()*14,
+m4:65+Math.random()*14,
+awm:45+Math.random()*10,
+livre:70+Math.random()*14,
+dpi:520+Math.random()*70
+};
+
+}
+
+function score(s){
+return (s.geral+s.red+s.m2+s.livre)-Math.abs(s.dpi-540)*0.2;
+}
+
+/* =========================
+   IA GERADORA
+========================= */
+
+function gerarIA(){
+
+let lista=[];
+
+for(let i=0;i<8;i++){
+lista.push(criar());
+}
+
+let melhor=lista[0];
+let best=score(melhor);
+
+for(let s of lista){
+let sc=score(s);
+if(sc>best){
+melhor=s;
+best=sc;
+}
+}
+
+mostrar(melhor);
+
+}
+
+/* =========================
+   MOSTRAR RESULTADO
+========================= */
+
+function mostrar(s){
+
+document.getElementById("res").innerHTML=`
+
+🎯 Geral: ${Math.round(s.geral)}<br>
+🔴 Red Dot: ${Math.round(s.red)}<br>
+🔭 2x: ${Math.round(s.m2)}<br>
+🔭 4x: ${Math.round(s.m4)}<br>
+🎯 AWM: ${Math.round(s.awm)}<br>
+🌀 Livre: ${Math.round(s.livre)}<br>
+📌 DPI: ${Math.round(s.dpi)}<br>
+
+`;
+
+/* 🍎 IPHONE FUNÇÕES EXTRAS */
+if(document.getElementById("marca").value==="iPhone"){
+document.getElementById("res").innerHTML+=`
+
+<br><br>
+🍎 <b>FUNÇÕES IPHONE</b><br><br>
+
+⚡ Toque: ${s.touch}<br>
+🎮 Estabilidade: ${s.stability}<br>
+🎯 Recoil: ${s.recoil}<br>
+📱 FPS: ${s.fps}<br>
+⏱ Input Lag: ${s.input}<br>
+
+`;
+}
+
+}
+
+/* =========================
+   IA APRENDE
+========================= */
+
+function treinar(){
+
+let s=criar();
+let sc=score(s);
+
+historico.push({s,sc});
+
+localStorage.setItem("hist",JSON.stringify(historico));
+
+document.getElementById("learn").innerHTML=
+"🔥 Treino salvo: "+sc.toFixed(2);
+
+}
+
+function gerarMelhor(){
+
+if(historico.length<3){
+document.getElementById("learn").innerHTML="⚠ Treine pelo menos 3 vezes";
+return;
+}
+
+let best=historico[0];
+
+for(let h of historico){
+if(h.sc>best.sc){
+best=h;
+}
+}
+
+let s=best.s;
+
+document.getElementById("learn").innerHTML=`
+
+🏆 <b>SENSI EVOLUÍDA</b><br><br>
+
+🎯 Geral: ${Math.round(s.geral)}<br>
+🔴 Red Dot: ${Math.round(s.red)}<br>
+🔭 2x: ${Math.round(s.m2)}<br>
+🔭 4x: ${Math.round(s.m4)}<br>
+🎯 AWM: ${Math.round(s.awm)}<br>
+🌀 Livre: ${Math.round(s.livre)}<br>
+📌 DPI: ${Math.round(s.dpi)}<br>
+
+`;
+
+}
+
+</script>
+
+</body>
+</html>
